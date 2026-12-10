@@ -1,0 +1,10 @@
+{
+  "description": "Explore an interactive French-language website showcasing an AI-driven waste sorting project, blending sustainability with advanced technology for academic insights.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
