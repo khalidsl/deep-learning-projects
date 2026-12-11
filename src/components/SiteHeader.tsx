@@ -21,10 +21,10 @@ export default function SiteHeader() {
       >
         <Link
           to="/"
-          className="flex items-center gap-3"
+          className="group flex items-center gap-3"
           onClick={() => setMenuOpen(false)}
         >
-          <span className="grid size-10 place-items-center rounded-xl bg-forest font-mono text-sm font-bold text-sun">
+          <span className="grid size-10 rotate-[-4deg] place-items-center rounded-[1.1rem] bg-fresh font-mono text-sm font-bold text-white shadow-[0_8px_20px_-10px_rgba(98,88,245,0.9)] transition group-hover:rotate-0">
             KS
           </span>
           <span>
@@ -42,14 +42,14 @@ export default function SiteHeader() {
             <Link
               key={link.to}
               to={link.to}
-              className="text-sm text-ink-soft transition hover:text-forest"
+              className="text-sm text-ink-soft transition hover:text-fresh"
             >
               {link.label}
             </Link>
           ))}
           <Link
             to="/projets/analyse-en-direct"
-            className="rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-paper transition hover:bg-deep"
+            className="rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-paper transition hover:bg-fresh"
           >
             Analyse en direct
           </Link>

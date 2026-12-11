@@ -19,7 +19,7 @@ const projects = [
 
     metric: "9 catégories",
 
-    accent: "bg-[#e9ebf8]",
+    accent: "bg-white",
 
     graphic: "waste",
   },
@@ -27,7 +27,7 @@ const projects = [
   {
     number: "02",
 
-    category: "Vision par ordinateur · Transfer learning",
+    category: "Vision · Transfer learning",
 
     title: "Maladies des plantes",
 
@@ -40,7 +40,7 @@ const projects = [
 
     metric: "38 classes",
 
-    accent: "bg-[#efebff]",
+    accent: "bg-white",
 
     graphic: "plant",
   },
@@ -51,16 +51,19 @@ function ProjectGraphic({ type }: { type: string }) {
     return (
       <div
         aria-hidden="true"
-        className="relative grid h-48 place-items-center overflow-hidden rounded-2xl bg-[#e4e8f7]"
+        className="relative grid h-56 place-items-center overflow-hidden rounded-[1.5rem] bg-[#dfe0fb]"
       >
-        <div className="absolute left-1/2 top-1/2 h-36 w-1 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-full bg-[#477a57]" />
-        <div className="absolute left-[27%] top-[29%] h-16 w-24 -rotate-12 rounded-[100%_0_100%_0] bg-[#72a77a]" />
-        <div className="absolute bottom-[26%] right-[22%] h-16 w-24 rotate-[78deg] rounded-[100%_0_100%_0] bg-[#89b486]" />
-        <span className="absolute right-4 top-4 rounded-full bg-white/80 px-3 py-1 font-mono text-[0.65rem] text-forest">
-          ViT · 224 × 224
+        <div className="absolute -right-10 -top-16 size-56 rounded-full border border-deep/15" />
+        <div className="absolute -right-2 -top-8 size-40 rounded-full border border-deep/15" />
+        <div className="absolute left-[18%] top-[18%] h-40 w-1 rotate-[38deg] rounded-full bg-[#345f45]" />
+        <div className="absolute left-[27%] top-[24%] h-16 w-24 -rotate-12 rounded-[100%_0_100%_0] bg-[#54a36f] shadow-lg" />
+        <div className="absolute bottom-[21%] right-[24%] h-16 w-24 rotate-[78deg] rounded-[100%_0_100%_0] bg-[#7bbd76] shadow-lg" />
+        <div className="absolute bottom-[25%] left-[35%] h-12 w-20 rotate-[28deg] rounded-[100%_0_100%_0] bg-[#9cce8b]" />
+        <span className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1 font-mono text-[0.65rem] text-forest">
+          PLANTVILLAGE · 38 CLASSES
         </span>
-        <span className="absolute bottom-4 left-4 rounded-full bg-forest px-3 py-1 font-mono text-[0.65rem] text-white">
-          IMAGE → CLASSE
+        <span className="absolute bottom-4 right-4 rotate-[-5deg] rounded-xl bg-sun px-3 py-2 font-mono text-[0.65rem] font-semibold text-night shadow-lg">
+          LEAF / ANALYSIS
         </span>
       </div>
     )
@@ -69,24 +72,39 @@ function ProjectGraphic({ type }: { type: string }) {
   return (
     <div
       aria-hidden="true"
-      className="relative grid h-48 place-items-center overflow-hidden rounded-2xl bg-[#e8eaf5]"
+      className="relative grid h-56 place-items-center overflow-hidden rounded-[1.5rem] bg-forest"
     >
-      <div className="grid grid-cols-3 gap-2">
-        {["#f5c84c", "#9eb6a1", "#d2dad0", "#507b60", "#f4f1e7", "#b6c8ba"].map(
-          (color, index) => (
-            <span
-              key={index}
-              className="size-12 rounded-xl shadow-sm"
-              style={{ backgroundColor: color }}
-            />
-          ),
-        )}
+      <div className="hero-grid absolute inset-0 opacity-60" />
+      <div className="absolute -right-8 -top-12 size-52 rounded-full bg-deep/70 blur-2xl" />
+      <div className="relative grid grid-cols-3 gap-2.5">
+        {[
+          "#ff735c",
+          "#f8f6f1",
+          "#6258f5",
+          "#b6edda",
+          "#ff735c",
+          "#f5c84c",
+          "#6258f5",
+          "#b6edda",
+          "#f8f6f1",
+        ].map((color, index) => (
+          <span
+            key={index}
+            className={`size-12 rounded-2xl shadow-lg sm:size-14 ${
+              index === 4 ? "scale-125 rotate-6 ring-4 ring-white/30" : ""
+            }`}
+            style={{ backgroundColor: color }}
+          />
+        ))}
       </div>
-      <span className="absolute right-4 top-4 rounded-full bg-white/80 px-3 py-1 font-mono text-[0.65rem] text-forest">
-        CNN · 9 CLASSES
+      <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 font-mono text-[0.65rem] font-medium text-forest">
+        WASTE / CNN
       </span>
-      <span className="absolute bottom-4 left-4 rounded-full bg-forest px-3 py-1 font-mono text-[0.65rem] text-white">
-        PHOTO → TRI
+      <span className="float-slow absolute bottom-4 right-5 rotate-[-4deg] rounded-xl bg-sun px-3 py-2 font-mono text-[0.65rem] font-semibold text-night shadow-lg">
+        9 CLASSES
+      </span>
+      <span className="absolute bottom-4 left-4 font-mono text-[0.6rem] tracking-[0.18em] text-white/75">
+        IMAGE → MODÈLE → TRI
       </span>
     </div>
   )
@@ -97,114 +115,121 @@ export default function HomePage() {
     <div className="min-h-screen bg-paper text-ink">
       <SiteHeader />
       <main>
-        <section className="relative overflow-hidden border-b border-forest/10">
+        <section
+          id="top"
+          className="relative isolate overflow-hidden border-b border-forest/10 bg-paper"
+        >
           <div
             aria-hidden="true"
-            className="absolute -right-48 -top-52 size-[38rem] rounded-full bg-[#e4e8f7] blur-3xl"
+            className="absolute -right-40 -top-48 size-[36rem] rounded-full bg-[#dfe0fb] blur-3xl"
           />
-          <div className="wrap relative grid min-h-[min(760px,calc(100svh-72px))] items-center gap-16 py-20 lg:grid-cols-12 lg:py-28">
+          <div
+            aria-hidden="true"
+            className="absolute -left-32 bottom-[-18rem] size-[30rem] rounded-full bg-[#fbe0d8] blur-3xl"
+          />
+          <div className="wrap relative grid min-h-[min(760px,calc(100svh-72px))] items-center gap-12 py-16 lg:grid-cols-12 lg:gap-16 lg:py-24">
             <div className="lg:col-span-7">
               <p className="eyebrow mb-7 flex items-center gap-3 text-deep">
-                <span className="h-px w-9 bg-fresh" />
-                Projet académique de Master · Intelligence artificielle
+                <span className="grid size-8 place-items-center rounded-full bg-sun font-mono text-[0.65rem] text-night">
+                  KS
+                </span>
+                Portfolio créatif · Deep Learning & vision
               </p>
-              <h1 className="display max-w-4xl text-[clamp(3.2rem,7.2vw,7.2rem)] text-forest">
-                Apprendre aux modèles à <em className="text-fresh">voir.</em>
+              <h1 className="display max-w-4xl text-[clamp(3.4rem,7.8vw,7.8rem)] text-forest">
+                Le monde en{" "}
+                <span className="relative inline-block text-fresh">
+                  pixels.
+                  <span
+                    aria-hidden="true"
+                    className="absolute -bottom-2 left-1 h-2 w-[82%] -rotate-2 rounded-full bg-sun sm:-bottom-3 sm:h-3"
+                  />
+                </span>
               </h1>
-              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink-soft sm:text-xl">
-                Une présentation de mes travaux en Deep Learning et vision par
-                ordinateur : comprendre les images, entraîner des modèles et
-                explorer leurs usages concrets.
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">
+                Je transforme des images en idées, des modèles en expériences,
+                et le Deep Learning en projets concrets.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
                 <a
                   href="#projects"
-                  className="btn bg-forest text-white hover:bg-deep"
+                  className="btn bg-fresh text-white shadow-[0_14px_35px_-16px_rgba(98,88,245,0.8)] hover:bg-deep"
                 >
-                  Découvrir les projets <span aria-hidden="true">↓</span>
+                  Explorer les projets <span aria-hidden="true">↘</span>
                 </a>
                 <a
                   href="#approach"
-                  className="btn border border-forest/20 text-forest hover:bg-white"
+                  className="btn border border-forest/20 bg-white/60 text-forest hover:bg-white"
                 >
-                  L’approche scientifique
+                  Ma démarche
                 </a>
               </div>
               <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-forest/15 pt-5 text-sm text-ink-soft">
                 <span className="font-semibold text-forest">Khalid Salhi</span>
-                <span>Travaux de Master</span>
-                <span>Deep Learning · Vision</span>
+                <span>Master · IA</span>
+                <span className="flex items-center gap-2">
+                  <span className="size-2 rounded-full bg-fresh" />
+                  Vision par ordinateur
+                </span>
               </div>
             </div>
 
             <div className="relative lg:col-span-5">
-              <div className="rounded-[2rem] border border-forest/10 bg-white p-5 shadow-[0_32px_100px_-52px_rgba(30,36,66,0.22)] sm:p-7">
-                <div className="flex items-center justify-between">
-                  <p className="eyebrow text-deep">Pipeline de vision</p>
-                  <span className="rounded-full bg-[#e5e8fb] px-3 py-1 text-xs font-semibold text-forest">
-                    Apprentissage supervisé
-                  </span>
-                </div>
-                <div className="mt-7 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2">
-                  {[
-                    ["01", "Image"],
-
-                    ["02", "Réseau"],
-
-                    ["03", "Classe"],
-                  ].map(([step, title], index) => (
-                    <div key={step} className="contents">
-                      <div className="rounded-2xl bg-paper p-3 text-center sm:p-4">
-                        <span className="font-mono text-xs text-fresh">
-                          {step}
-                        </span>
-                        <p className="mt-2 text-xs font-semibold text-forest sm:text-sm">
-                          {title}
-                        </p>
-                      </div>
-                      {index < 2 && (
-                        <span
-                          aria-hidden="true"
-                          className="font-mono text-sm text-fresh"
-                        >
-                          →
-                        </span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-6 rounded-2xl bg-forest p-5 text-white">
-                  <div className="flex items-center justify-between">
-                    <span className="eyebrow text-sun">
-                      De la donnée au modèle
+              <div className="relative rotate-1 rounded-[2rem] bg-fresh p-3 shadow-[0_38px_100px_-48px_rgba(55,57,168,0.65)] sm:p-4">
+                <div className="hero-grid relative min-h-[22rem] overflow-hidden rounded-[1.5rem] bg-forest p-5 text-white sm:min-h-[28rem] sm:p-7">
+                  <div className="absolute -right-14 -top-16 size-52 rounded-full border-[1.5rem] border-sun/90" />
+                  <div className="absolute -bottom-24 -left-16 size-64 rounded-full border border-cyan/40" />
+                  <div className="relative flex items-center justify-between gap-3">
+                    <p className="eyebrow text-cyan">Studio de vision · 001</p>
+                    <span className="rounded-full bg-white/10 px-3 py-1 text-[0.65rem] font-medium text-white/80">
+                      EN EXPLORATION
                     </span>
-                    <span className="size-2 rounded-full bg-sun" />
                   </div>
-                  <div className="mt-5 grid grid-cols-8 gap-1.5">
-                    {Array.from({ length: 32 }, (_, index) => (
-                      <span
-                        key={index}
-                        className={`aspect-square rounded-sm ${
-                          [1, 2, 6, 9, 10, 13, 17, 18, 21, 25, 26, 30].includes(
-                            index,
-                          )
-                            ? "bg-sun"
-                            : "bg-white/15"
-                        }`}
-                      />
-                    ))}
+                  <div className="relative mt-10 grid grid-cols-2 items-center gap-3 sm:mt-12 sm:gap-4">
+                    <div className="grid aspect-square grid-cols-3 gap-2 rounded-[1.4rem] bg-white/10 p-3 sm:gap-3 sm:p-4">
+                      {[
+                        "bg-sun",
+                        "bg-cyan",
+                        "bg-white/20",
+                        "bg-fresh",
+                        "bg-sun",
+                        "bg-white/20",
+                        "bg-white/20",
+                        "bg-fresh",
+                        "bg-cyan",
+                      ].map((color, index) => (
+                        <span
+                          key={index}
+                          className={`rounded-xl ${color} ${
+                            index === 4 ? "scale-110 rotate-6" : ""
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <div className="relative grid aspect-square place-items-center rounded-[1.4rem] bg-[#f8f6f1]">
+                      <div className="absolute size-[72%] rounded-full border-2 border-dashed border-fresh/50" />
+                      <div className="grid size-20 place-items-center rounded-[1.8rem] bg-sun text-4xl text-night shadow-xl sm:size-24 sm:text-5xl">
+                        ✳
+                      </div>
+                      <span className="absolute bottom-3 font-mono text-[0.58rem] tracking-[0.2em] text-forest">
+                        PATTERN / 02
+                      </span>
+                    </div>
                   </div>
-                  <p className="mt-4 text-xs text-paper/70">
-                    Classification d’images · apprentissage et évaluation
-                  </p>
+                  <div className="relative mt-5 flex items-end justify-between gap-3">
+                    <div>
+                      <p className="eyebrow text-sun">Du pixel au sens</p>
+                      <p className="display mt-2 text-3xl sm:text-4xl">
+                        Voir autrement.
+                      </p>
+                    </div>
+                    <span className="float-slow grid size-14 shrink-0 place-items-center rounded-full bg-cyan font-mono text-xs font-bold text-forest shadow-xl sm:size-16">
+                      IA
+                    </span>
+                  </div>
                 </div>
-                <p className="mt-5 text-xs leading-relaxed text-ink-soft">
-                  Les résultats sont présentés avec leur jeu de test et leurs
-                  limites, sans les confondre avec une garantie en conditions
-                  réelles.
-                </p>
               </div>
-              <span className="absolute -bottom-5 -left-5 -z-10 size-28 rounded-full border border-fresh/30" />
+              <span className="absolute -bottom-5 -left-5 -z-10 size-24 rounded-full bg-sun sm:-left-8 sm:size-28" />
+              <span className="absolute -right-3 top-1/4 -z-10 size-12 rounded-full border-[6px] border-cyan sm:-right-5 sm:size-16" />
             </div>
           </div>
         </section>
@@ -270,13 +295,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="projects" className="section-y bg-[#eaecf7]">
+        <section id="projects" className="section-y bg-[#eeedfb]">
           <div className="wrap">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <p className="eyebrow mb-5 text-deep">02 — Travaux présentés</p>
                 <h2 className="display h-lg max-w-3xl text-forest">
-                  Des projets, des données, des modèles.
+                  Des idées qui prennent forme.
                 </h2>
               </div>
               <p className="max-w-md text-ink-soft">
@@ -290,15 +315,20 @@ export default function HomePage() {
                 <Link
                   key={project.route}
                   to={project.route}
-                  className={`group rounded-[2rem] border border-forest/10 ${project.accent} p-4 transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-6`}
+                  className={`group rounded-[2rem] border border-forest/10 ${project.accent} p-4 shadow-[0_20px_60px_-45px_rgba(23,25,47,0.45)] transition duration-300 hover:-translate-y-2 hover:shadow-[0_32px_70px_-42px_rgba(55,57,168,0.45)] sm:rounded-[2.4rem] sm:p-6`}
                 >
                   <ProjectGraphic type={project.graphic} />
                   <div className="px-2 pb-3 pt-6 sm:px-3">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="eyebrow text-deep">
-                        {project.number} — {project.category}
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="flex min-w-0 items-center gap-2">
+                        <span className="grid size-7 place-items-center rounded-full bg-sun font-mono text-[0.62rem] font-bold text-night">
+                          {project.number}
+                        </span>
+                        <span className="eyebrow text-deep">
+                          {project.category}
+                        </span>
                       </span>
-                      <span className="rounded-full bg-white px-3 py-1 text-xs text-ink-soft">
+                      <span className="shrink-0 rounded-full bg-[#eeedfb] px-3 py-1 text-xs font-medium text-ink-soft">
                         {project.metric}
                       </span>
                     </div>
@@ -314,7 +344,7 @@ export default function HomePage() {
                       </span>
                       <span
                         aria-hidden="true"
-                        className="grid size-10 place-items-center rounded-full bg-forest text-white transition group-hover:bg-fresh"
+                        className="grid size-10 place-items-center rounded-full bg-fresh text-white transition group-hover:rotate-45 group-hover:bg-sun group-hover:text-night"
                       >
                         ↗
                       </span>
@@ -324,7 +354,7 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="mt-6 rounded-3xl border border-dashed border-forest/25 bg-white/50 p-7 sm:p-9">
+            <div className="mt-6 rounded-3xl border border-dashed border-deep/30 bg-paper/80 p-7 sm:p-9">
               <p className="eyebrow text-deep">Projets à venir</p>
               <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <h3 className="display text-3xl text-forest">
