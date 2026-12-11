@@ -1,6 +1,11 @@
+import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 
 import SiteHeader from "../components/SiteHeader"
+import {
+  predictPlant,
+  type PlantPrediction,
+} from "../lib/plantVillageApi"
 
 const metrics = [
   { value: "97,72 %", label: "Accuracy sur le test PlantVillage" },
@@ -10,7 +15,98 @@ const metrics = [
   { value: "38", label: "Classes de maladies et de plantes" },
 ]
 
+const API_CONFIGURED = Boolean(
+  import.meta.env.VITE_PLANTVILLAGE_API_URL?.trim(),
+)
+
+const CROP_LABELS: Record<string, string> = {
+  Apple: "Pommier",
+  Blueberry: "Myrtillier",
+  "Cherry_(including_sour)": "Cerisier",
+  "Corn_(maize)": "Maïs",
+  Grape: "Vigne",
+  Orange: "Oranger",
+  Peach: "Pêcher",
+  "Pepper,_bell": "Poivron",
+  Potato: "Pomme de terre",
+  Raspberry: "Framboisier",
+  Soybean: "Soja",
+  Squash: "Courge",
+  Strawberry: "Fraisier",
+  Tomato: "Tomate",
+}
+
+const DISEASE_LABELS: Record<string, string> = {
+  Apple_scab: "tavelure",
+  Black_rot: "pourriture noire",
+  Cedar_apple_rust: "rouille du cèdre",
+  healthy: "saine",
+  Powdery_mildew: "oïdium",
+  "Cercospora_leaf_spot Gray_leaf_spot": "cercosporiose / taches grises",
+  Common_rust_: "rouille commune",
+  Northern_Leaf_Blight: "helminthosporiose du Nord",
+  "Esca_(Black_Measles)": "esca (rougeot)",
+  "Leaf_blight_(Isariopsis_Leaf_Spot)": "brûlure foliaire",
+  "Haunglongbing_(Citrus_greening)": "huanglongbing",
+  Bacterial_spot: "taches bactériennes",
+  Early_blight: "alternariose précoce",
+  Late_blight: "mildiou",
+  Leaf_Mold: "moisissure foliaire",
+  Septoria_leaf_spot: "septoriose",
+  "Spider_mites Two-spotted_spider_mite": "acariens à deux points",
+  Target_Spot: "maladie des taches cibles",
+  Tomato_Yellow_Leaf_Curl_Virus: "virus de l’enroulement jaune",
+  Tomato_mosaic_virus: "virus de la mosaïque",
+  Leaf_scorch: "brûlure foliaire",
+}
+
+function formatPlantClass(className: string) {
+  const [crop, disease] = className.split("___")
+  const cropLabel = CROP_LABELS[crop] ?? crop.replace(/_/g, " ")
+  const diseaseLabel =
+    DISEASE_LABELS[disease] ?? disease.replace(/_/g, " ")
+  return `${cropLabel} · ${diseaseLabel}`
+}
+
 export default function PlantVillagePage() {
+  const [file, setFile] = useState<File | null>(null)
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const [prediction, setPrediction] = useState<PlantPrediction | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [isLoading, setIsLoading] = useState(false)
+
+  useEffect(() => {
+    if (!file) {
+      setPreviewUrl(null)
+      return
+    }
+
+    const url = URL.createObjectURL(file)
+    setPreviewUrl(url)
+    return () => URL.revokeObjectURL(url)
+  }, [file])
+
+  async function analyzeImage() {
+    if (!file) return
+
+    setIsLoading(true)
+    setError(null)
+    setPrediction(null)
+    try {
+      setPrediction(await predictPlant(file, file.name))
+    } catch (caught) {
+      setError(
+        caught instanceof TypeError
+          ? "Impossible de joindre l’API PlantVillage. Vérifiez son URL et son démarrage."
+          : caught instanceof Error
+            ? caught.message
+            : "Une erreur inattendue est survenue.",
+      )
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
   return (
     <div className="min-h-screen bg-paper text-ink">
       <SiteHeader />
@@ -68,19 +164,102 @@ export default function PlantVillagePage() {
                 </p>
               </div>
               <aside className="rounded-3xl bg-[#eaecf7] p-7 lg:col-span-5">
-                <p className="eyebrow text-deep">État de l’intégration</p>
+                <p className="eyebrow text-deep">Démonstrateur ViT-B/16</p>
                 <h3 className="display mt-4 text-3xl text-forest">
-                  Modèle évalué, API en préparation.
+                  Tester une feuille.
                 </h3>
-                <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-                  Le checkpoint des poids doit être exporté depuis Kaggle avant
-                  de pouvoir activer une prédiction sur le site. Cette page
-                  présente le projet sans simuler une inférence qui n’est pas
-                  encore connectée.
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+                  Choisissez une photo de feuille pour obtenir les trois
+                  classes les plus probables. Image JPG ou PNG · 10 Mo maximum.
                 </p>
-                <span className="mt-6 inline-flex rounded-full bg-white px-4 py-2 text-xs font-semibold text-forest">
-                  Inférence PlantVillage non disponible pour le moment
-                </span>
+                <label
+                  htmlFor="plant-image"
+                  className="mb-2 mt-6 block text-sm font-semibold text-forest"
+                >
+                  Photo de la feuille
+                </label>
+                <input
+                  id="plant-image"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(event) => {
+                    const selected = event.target.files?.[0] ?? null
+                    setPrediction(null)
+                    if (selected && selected.size > 10 * 1024 * 1024) {
+                      setFile(null)
+                      setError("Le fichier dépasse la limite de 10 Mo.")
+                      event.target.value = ""
+                      return
+                    }
+                    setFile(selected)
+                    setError(null)
+                  }}
+                  className="block w-full rounded-xl border border-forest/10 bg-white p-3 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-forest file:px-4 file:py-2 file:font-semibold file:text-white"
+                />
+                <button
+                  type="button"
+                  onClick={analyzeImage}
+                  disabled={!file || isLoading || !API_CONFIGURED}
+                  className="mt-4 rounded-full bg-forest px-5 py-3 text-sm font-semibold text-white transition hover:bg-deep disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {isLoading ? "Analyse en cours…" : "Analyser la feuille"}
+                </button>
+                {!API_CONFIGURED && (
+                  <p className="mt-3 text-xs leading-relaxed text-ink-soft">
+                    L’API n’est pas encore configurée dans Vercel. Ajoutez
+                    <code className="mx-1">VITE_PLANTVILLAGE_API_URL</code>
+                    après avoir déployé le service.
+                  </p>
+                )}
+                {error && (
+                  <p
+                    role="alert"
+                    className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-800"
+                  >
+                    {error}
+                  </p>
+                )}
+                {previewUrl && (
+                  <div className="mt-5 rounded-2xl bg-white p-3">
+                    <img
+                      src={previewUrl}
+                      alt="Feuille sélectionnée pour l’analyse"
+                      className="mx-auto max-h-56 rounded-xl object-contain"
+                    />
+                  </div>
+                )}
+                {prediction && (
+                  <div
+                    aria-live="polite"
+                    className="mt-5 rounded-2xl bg-white p-5"
+                  >
+                    <p className="text-xs font-semibold uppercase tracking-wider text-deep">
+                      Prédiction principale
+                    </p>
+                    <p className="display mt-2 text-2xl text-forest">
+                      {formatPlantClass(prediction.classe)}
+                    </p>
+                    <p className="mt-2 text-sm text-ink-soft">
+                      Confiance estimée :{" "}
+                      <strong className="text-forest">
+                        {Math.round(prediction.confiance * 100)} %
+                      </strong>
+                    </p>
+                    <ul className="mt-4 space-y-2 border-t border-forest/10 pt-3">
+                      {prediction.top3.slice(1).map((item) => (
+                        <li
+                          key={item.classe}
+                          className="flex justify-between gap-3 text-sm text-ink-soft"
+                        >
+                          <span>{formatPlantClass(item.classe)}</span>
+                          <span className="shrink-0 font-mono text-forest">
+                            {Math.round(item.probabilite * 100)} %
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </aside>
             </div>
 

@@ -30,6 +30,7 @@ workshop3_cnn/
 AGENTS.md
 CLAUDE.md
 /.github/
+plantvillage_vit_b16.pth
 
 # Keep only the Figma Make site metadata required by vite.config.ts
 /.figma/*
