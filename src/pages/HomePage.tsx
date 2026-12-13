@@ -36,7 +36,7 @@ const projects = [
 
     route: "/projets/plantvillage",
 
-    status: "Projet évalué · intégration du modèle à venir",
+    status: " Démonstrateur disponible",
 
     metric: "38 classes",
 
@@ -133,7 +133,7 @@ export default function HomePage() {
                 <span className="grid size-8 place-items-center rounded-full bg-sun font-mono text-[0.65rem] text-night">
                   KS
                 </span>
-                Portfolio créatif · Deep Learning & vision
+                Portfolio · Deep Learning & vision
               </p>
               <h1 className="display max-w-4xl text-[clamp(3.4rem,7.8vw,7.8rem)] text-forest">
                 Le monde en{" "}
