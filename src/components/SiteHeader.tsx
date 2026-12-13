@@ -24,9 +24,12 @@ export default function SiteHeader() {
           className="group flex items-center gap-3"
           onClick={() => setMenuOpen(false)}
         >
-          <span className="grid size-10 rotate-[-4deg] place-items-center rounded-[1.1rem] bg-fresh font-mono text-sm font-bold text-white shadow-[0_8px_20px_-10px_rgba(98,88,245,0.9)] transition group-hover:rotate-0">
-            KS
-          </span>
+          <img
+            src="/Logo1.png"
+            alt=""
+            aria-hidden="true"
+            className="size-10 shrink-0 object-contain transition group-hover:scale-105"
+          />
           <span>
             <span className="block text-sm font-bold tracking-wide">
               DEEP LEARNING

@@ -11,7 +11,7 @@ logs/
 *.log
 .claude-replay.*
 .tmp-*
-/.figma/design-context/
+/.figma/
 
 # Platform-managed agentplat state, not project source. In the
 # client-initiated single-repo workspace layout (make's `Path: "."` spec) the
@@ -31,9 +31,3 @@ AGENTS.md
 CLAUDE.md
 /.github/
 plantvillage_vit_b16.pth
-
-# Keep only the Figma Make site metadata required by vite.config.ts
-/.figma/*
-!/.figma/make/
-/.figma/make/*
-!/.figma/make/site.json
