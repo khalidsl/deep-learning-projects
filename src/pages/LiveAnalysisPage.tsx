@@ -5,6 +5,7 @@ import { Link } from "react-router-dom"
 import SiteHeader from "../components/SiteHeader"
 
 import { predictWaste, type WastePrediction } from "../lib/wasteApi"
+import { captureVideoFrame, delay } from "../lib/videoCapture"
 
 type Source = "camera" | "video"
 
@@ -26,47 +27,6 @@ const CLASS_LABELS: Record<string, string> = {
   textile: "Textile",
 
   trash: "Déchet divers",
-}
-
-function captureFrame(
-  video: HTMLVideoElement,
-
-  canvas: HTMLCanvasElement,
-): Promise<Blob> {
-  if (!video.videoWidth || !video.videoHeight) {
-    return Promise.reject(new Error("La vidéo n'est pas encore prête."))
-  }
-
-  const scale = Math.min(1, 640 / Math.max(video.videoWidth, video.videoHeight))
-
-  canvas.width = Math.round(video.videoWidth * scale)
-
-  canvas.height = Math.round(video.videoHeight * scale)
-
-  const context = canvas.getContext("2d")
-
-  if (!context) {
-    return Promise.reject(new Error("Impossible de lire l'image vidéo."))
-  }
-
-  context.drawImage(video, 0, 0, canvas.width, canvas.height)
-
-  return new Promise((resolve, reject) => {
-    canvas.toBlob(
-      (blob) => {
-        if (blob) resolve(blob)
-        else reject(new Error("Impossible de préparer l'image à analyser."))
-      },
-
-      "image/jpeg",
-
-      0.82,
-    )
-  })
-}
-
-function delay(milliseconds: number) {
-  return new Promise((resolve) => window.setTimeout(resolve, milliseconds))
 }
 
 export default function LiveAnalysisPage() {
@@ -144,7 +104,7 @@ export default function LiveAnalysisPage() {
 
           if (!canvas) throw new Error("Le composant d’analyse n’est pas prêt.")
 
-          const frame = await captureFrame(video, canvas)
+          const frame = await captureVideoFrame(video, canvas)
 
           const result = await predictWaste(frame, "capture.jpg")
 
@@ -453,14 +413,17 @@ export default function LiveAnalysisPage() {
                 </div>
               ) : (
                 <p className="mt-5 text-sm leading-relaxed text-ink-soft">
-                  Le résultat de la prochaine image analysée apparaîtra ici.
-                  Vérifiez que l’API de classification des déchets est démarrée
-                  et que <code>VITE_API_URL</code> pointe vers cette API.
+                  Ce modèle CNN classe les images dans neuf catégories de
+                  déchets. Démarrez l’analyse pour afficher la prochaine
+                  prédiction. Vérifiez que l’API déchets est démarrée et que
+                  <code className="mx-1">VITE_API_URL</code> pointe vers cette
+                  API.
                 </p>
               )}
               <div className="mt-7 border-t border-forest/10 pt-5 text-xs leading-relaxed text-ink-soft">
-                Chaque image capturée est envoyée à l’API pour classification.
-                La vidéo complète n’est pas enregistrée par cette interface.
+                Une image est envoyée à l’API environ toutes les 1,8 secondes.
+                La vidéo complète n’est ni envoyée ni enregistrée par cette
+                interface.
               </div>
             </aside>
           </div>

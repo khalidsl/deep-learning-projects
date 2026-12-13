@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../CSADA"
+		}
+	],
+  "settings": {
+    "powershell.cwd": "Premium Academic Project Website"
+  }
+}
