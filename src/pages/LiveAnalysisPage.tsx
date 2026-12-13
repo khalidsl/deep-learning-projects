@@ -413,17 +413,16 @@ export default function LiveAnalysisPage() {
                 </div>
               ) : (
                 <p className="mt-5 text-sm leading-relaxed text-ink-soft">
-                  Ce modèle CNN classe les images dans neuf catégories de
-                  déchets. Démarrez l’analyse pour afficher la prochaine
-                  prédiction. Vérifiez que l’API déchets est démarrée et que
-                  <code className="mx-1">VITE_API_URL</code> pointe vers cette
-                  API.
+                  Le CNN repère les formes, les couleurs et les textures de
+                  l’image, puis estime la catégorie de déchet la plus probable.
+                  Les trois résultats affichés correspondent à ses meilleures
+                  estimations.
                 </p>
               )}
               <div className="mt-7 border-t border-forest/10 pt-5 text-xs leading-relaxed text-ink-soft">
-                Une image est envoyée à l’API environ toutes les 1,8 secondes.
-                La vidéo complète n’est ni envoyée ni enregistrée par cette
-                interface.
+                En mode caméra, des captures individuelles sont envoyées à l’API
+                pour classification. La vidéo complète n’est ni envoyée ni
+                enregistrée par cette interface.
               </div>
             </aside>
           </div>
