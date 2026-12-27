@@ -3,6 +3,21 @@
 A French-language academic portfolio showcasing computer-vision projects by
 Khalid Salhi.
 
+**[Live web demo](https://deep-learning-projects-one.vercel.app/)** · [Profile](https://github.com/khalidsl) · [Waste API source](https://github.com/khalidsl/waste-model-api)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Image upload or camera frame] --> B[React / Vite frontend]
+    B --> C[FastAPI waste service]
+    B --> D[FastAPI PlantVillage service]
+    C --> E[Keras CNN, 9 classes]
+    D --> F[PyTorch ViT-B/16, 38 classes]
+    E --> G[Classification result]
+    F --> G
+```
+
 ## Projects
 
 - **Waste sorting** — a CNN classifies images into nine waste categories.
@@ -12,7 +27,8 @@ Khalid Salhi.
   38 plant and disease categories. The page supports photo uploads and live
   camera analysis, which sends a still image about every two seconds.
 
-The PlantVillage test-set results do not guarantee the same performance on
+PlantVillage test-set evaluation: **97.72% accuracy** and **96.77% macro F1**.
+These results do not guarantee the same performance on
 photos taken in real agricultural conditions. Treat predictions as guidance,
 not as a confirmed diagnosis.
 
@@ -65,8 +81,9 @@ images to process each prediction.
 
 ## API services and model files
 
-- The waste-classification API and its model are maintained separately and are
-  not included in this repository.
+- The waste-classification API and its model are maintained in the separate
+  [`waste-model-api`](https://github.com/khalidsl/waste-model-api) repository.
+  Its metadata records 72.08% test accuracy for the nine-class CNN (academic test set).
 - The PlantVillage API source and deployment instructions are in
   [`plantvillage_api/README.md`](./plantvillage_api/README.md). Its PyTorch
   checkpoint is a large file and is intentionally excluded from Git.
